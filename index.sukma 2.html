@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TK Negeri Pembina Baubau — Bermain, Belajar, Berkarya</title>
+<meta name="description" content="Website resmi TK Negeri Pembina Baubau, Kelurahan Wangkanapi, Kecamatan Wolio, Kota Baubau.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky:#3FA9F5;
+    --sky-deep:#0B6FB8;
+    --sky-pale:#EAF6FF;
+    --sky-paler:#F6FBFF;
+    --sun:#FFC93C;
+    --sun-deep:#F5A623;
+    --coral:#FF7A59;
+    --leaf:#4CAF7D;
+    --ink:#123049;
+    --ink-soft:#3C6A87;
+    --white:#ffffff;
+    --shadow: 0 10px 30px rgba(11,111,184,0.14);
+    --radius: 22px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Quicksand',sans-serif;
+    color:var(--ink);
+    background:var(--sky-paler);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Baloo 2',sans-serif;
+    margin:0;
+    color:var(--sky-deep);
+  }
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+  ul{margin:0;padding:0;list-style:none;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Baloo 2',sans-serif;font-weight:700;
+    color:var(--coral);background:#FFF1EC;
+    padding:6px 16px;border-radius:99px;font-size:0.85rem;
+    letter-spacing:.3px;
+  }
+  .section{padding:90px 0 60px;position:relative;}
+  .section-head{max-width:640px;margin-bottom:44px;}
+  .section-head h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin-top:12px;line-height:1.15;}
+  .section-head p{color:var(--ink-soft);font-size:1.05rem;margin-top:12px;line-height:1.6;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'Baloo 2',sans-serif;font-weight:700;font-size:1rem;
+    padding:14px 28px;border-radius:99px;border:none;cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover{transform:translateY(-3px);}
+  .btn-primary{background:var(--coral);color:#fff;box-shadow:0 10px 24px rgba(255,122,89,.4);}
+  .btn-primary:hover{box-shadow:0 14px 28px rgba(255,122,89,.5);}
+  .btn-ghost{background:#fff;color:var(--sky-deep);box-shadow:0 6px 18px rgba(11,111,184,.18);}
+  .btn-sun{background:var(--sun);color:var(--ink);box-shadow:0 10px 24px rgba(245,166,35,.4);}
+
+  /* ===== NAVBAR ===== */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(11,111,184,0.08);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;max-width:1180px;margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand .logo{
+    width:48px;height:48px;border-radius:16px;
+    background:linear-gradient(145deg,var(--sky),var(--sky-deep));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Baloo 2';font-weight:800;color:#fff;font-size:1.3rem;
+    box-shadow:0 6px 14px rgba(11,111,184,.35);
+    flex-shrink:0;
+  }
+  .brand .name{font-family:'Baloo 2';font-weight:700;color:var(--sky-deep);line-height:1.1;font-size:1rem;}
+  .brand .name small{display:block;font-family:'Quicksand';font-weight:600;color:var(--ink-soft);font-size:.72rem;}
+  .nav-links{display:flex;align-items:center;gap:6px;}
+  .nav-links a{
+    font-weight:600;font-size:.92rem;padding:9px 16px;border-radius:99px;color:var(--ink-soft);
+    transition:all .2s;
+  }
+  .nav-links a:hover{background:var(--sky-pale);color:var(--sky-deep);}
+  .nav-cta{display:flex;align-items:center;gap:10px;}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;}
+  .burger span{width:26px;height:3px;background:var(--sky-deep);border-radius:3px;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    background:linear-gradient(180deg,#BEE6FF 0%, #DFF3FF 55%, var(--sky-paler) 100%);
+    padding:70px 0 40px;overflow:hidden;
+  }
+  .hero .container{display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;align-items:center;position:relative;z-index:3;}
+  .sun{
+    position:absolute; top:-60px; right:-40px; width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #FFE38A, var(--sun) 60%, var(--sun-deep) 100%);
+    box-shadow:0 0 80px 20px rgba(255,201,60,.55);
+    animation:spin 30s linear infinite;
+    z-index:1;
+  }
+  .sun::before{
+    content:'';position:absolute;inset:-30px;border-radius:50%;
+    background:repeating-conic-gradient(from 0deg, rgba(255,201,60,.5) 0 6deg, transparent 6deg 24deg);
+    z-index:-1;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .cloud{position:absolute;background:#fff;border-radius:100px;opacity:.9;filter:drop-shadow(0 8px 12px rgba(11,111,184,.12));}
+  .cloud::before,.cloud::after{content:'';position:absolute;background:#fff;border-radius:50%;}
+  .c1{width:120px;height:42px;top:12%;left:4%;animation:drift 22s ease-in-out infinite;}
+  .c1::before{width:55px;height:55px;top:-28px;left:14px;}
+  .c1::after{width:38px;height:38px;top:-18px;left:60px;}
+  .c2{width:90px;height:32px;top:55%;left:78%;animation:drift 18s ease-in-out infinite reverse;}
+  .c2::before{width:42px;height:42px;top:-20px;left:10px;}
+  .c2::after{width:30px;height:30px;top:-14px;left:46px;}
+  .c3{width:70px;height:26px;top:75%;left:8%;animation:drift 26s ease-in-out infinite;}
+  .c3::before{width:32px;height:32px;top:-16px;left:8px;}
+  @keyframes drift{0%,100%{transform:translateX(0);}50%{transform:translateX(28px);}}
+  .kite{position:absolute;top:20%;left:60%;width:34px;height:34px;background:var(--coral);
+    clip-path:polygon(50% 0,100% 38%,50% 100%,0 38%);opacity:.85;animation:sway 6s ease-in-out infinite;z-index:2;}
+  @keyframes sway{0%,100%{transform:rotate(-8deg) translateY(0);}50%{transform:rotate(8deg) translateY(-12px);}}
+
+  .hero-copy .eyebrow{margin-bottom:18px;}
+  .hero-copy h1{font-size:clamp(2.1rem,4.4vw,3.3rem);line-height:1.12;color:var(--sky-deep);}
+  .hero-copy h1 span{color:var(--coral);}
+  .hero-copy p{margin-top:18px;font-size:1.1rem;color:var(--ink-soft);line-height:1.65;max-width:520px;}
+  .hero-actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;}
+  .hero-stats{display:flex;gap:26px;margin-top:40px;flex-wrap:wrap;}
+  .hero-stats div strong{display:block;font-family:'Baloo 2';font-size:1.5rem;color:var(--sky-deep);}
+  .hero-stats div span{font-size:.82rem;color:var(--ink-soft);font-weight:600;}
+
+  .hero-art{position:relative;display:flex;align-items:center;justify-content:center;}
+  .hero-card{
+    background:#fff;border-radius:28px;box-shadow:var(--shadow);
+    padding:26px;width:100%;max-width:380px;position:relative;z-index:2;
+    border:3px dashed #BFE4FF;
+  }
+  .hero-card .icon-row{display:flex;gap:14px;margin-bottom:16px;}
+  .badge-circle{
+    width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:1.7rem;flex-shrink:0;
+  }
+  .hero-card h3{font-size:1.2rem;}
+  .hero-card p{color:var(--ink-soft);font-size:.92rem;margin-top:8px;line-height:1.5;}
+
+  /* ===== WAVE DIVIDER ===== */
+  .wave{display:block;width:100%;line-height:0;margin-top:-2px;}
+  .wave svg{width:100%;height:70px;display:block;}
+
+  /* ===== ABOUT ===== */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start;}
+  .about-visual{
+    background:linear-gradient(160deg,var(--sky),var(--sky-deep));
+    border-radius:28px;padding:34px;color:#fff;position:relative;overflow:hidden;
+    min-height:340px;display:flex;flex-direction:column;justify-content:center;gap:18px;
+  }
+  .about-visual::after{
+    content:'';position:absolute;right:-40px;bottom:-40px;width:180px;height:180px;
+    background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);
+  }
+  .about-visual h3{color:#fff;font-size:1.4rem;}
+  .about-visual p{color:rgba(255,255,255,.9);font-size:.95rem;line-height:1.6;}
+  .about-address{background:rgba(255,255,255,.14);border-radius:16px;padding:16px 18px;font-size:.9rem;line-height:1.5;}
+  .vm-list{display:flex;flex-direction:column;gap:18px;}
+  .vm-item{display:flex;gap:16px;background:#fff;border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);}
+  .vm-item .num{
+    font-family:'Baloo 2';font-weight:800;color:var(--sky);font-size:1.6rem;flex-shrink:0;
+    width:44px;height:44px;border-radius:14px;background:var(--sky-pale);display:flex;align-items:center;justify-content:center;
+  }
+  .vm-item h4{font-size:1.02rem;margin-bottom:4px;}
+  .vm-item p{color:var(--ink-soft);font-size:.9rem;line-height:1.5;margin:0;}
+
+  /* ===== PENGELOLA ===== */
+  .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;}
+  .team-card{
+    background:#fff;border-radius:20px;padding:26px 20px;text-align:center;box-shadow:var(--shadow);
+    transition:transform .25s ease;
+  }
+  .team-card:hover{transform:translateY(-6px);}
+  .avatar{
+    width:76px;height:76px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;
+    font-family:'Baloo 2';font-weight:800;font-size:1.3rem;color:#fff;
+  }
+  .team-card h4{font-size:1rem;line-height:1.3;}
+  .team-card span{display:block;color:var(--coral);font-weight:700;font-size:.82rem;margin-top:4px;}
+  .team-card p{color:var(--ink-soft);font-size:.83rem;margin-top:10px;line-height:1.5;}
+
+  /* ===== PROGRAM ===== */
+  .program-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+  .program-card{
+    background:#fff;border-radius:22px;padding:30px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .program-card .tag{
+    display:inline-block;font-family:'Baloo 2';font-weight:700;font-size:.78rem;
+    padding:5px 14px;border-radius:99px;margin-bottom:14px;
+  }
+  .program-card ul{margin-top:14px;display:flex;flex-direction:column;gap:8px;}
+  .program-card ul li{font-size:.92rem;color:var(--ink-soft);padding-left:22px;position:relative;}
+  .program-card ul li::before{content:'✓';position:absolute;left:0;color:var(--leaf);font-weight:700;}
+  .ekskul-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px;}
+  .ekskul-pill{
+    background:#fff;border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);
+    display:flex;align-items:center;gap:10px;font-weight:600;font-size:.92rem;
+  }
+
+  /* ===== PENGUMUMAN / CLOUD BOARD ===== */
+  .board{
+    background:linear-gradient(180deg,#CDEBFF,#EAF6FF);
+    border-radius:32px;padding:50px 34px;position:relative;
+  }
+  .board-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:34px 24px;margin-top:10px;}
+  .note{
+    background:#fff;border-radius:18px 18px 26px 26px;padding:24px 20px 20px;position:relative;
+    box-shadow:0 14px 26px rgba(11,111,184,.16);
+  }
+  .note::before{
+    content:'';position:absolute;top:-16px;left:50%;transform:translateX(-50%);
+    width:34px;height:34px;background:var(--coral);border-radius:50%;
+    box-shadow:0 4px 8px rgba(0,0,0,.15);
+    border:4px solid #fff;
+  }
+  .note .date-chip{
+    display:inline-flex;align-items:center;gap:6px;background:var(--sky-pale);color:var(--sky-deep);
+    font-family:'Baloo 2';font-weight:700;font-size:.78rem;padding:6px 12px;border-radius:99px;
+  }
+  .note h4{margin-top:14px;font-size:1.05rem;line-height:1.35;}
+  .note p{color:var(--ink-soft);font-size:.88rem;margin-top:8px;line-height:1.55;}
+  .note .status{
+    display:inline-block;margin-top:12px;font-size:.75rem;font-weight:700;font-family:'Baloo 2';
+    padding:4px 12px;border-radius:99px;
+  }
+
+  /* ===== PENDAFTARAN ===== */
+  .reg-wrap{display:grid;grid-template-columns:1.05fr 0.95fr;gap:44px;align-items:start;}
+  .steps{display:flex;flex-direction:column;gap:0;position:relative;}
+  .step{display:flex;gap:18px;padding-bottom:32px;position:relative;}
+  .step:last-child{padding-bottom:0;}
+  .step::before{
+    content:'';position:absolute;left:21px;top:44px;bottom:0;width:3px;
+    background:repeating-linear-gradient(180deg,var(--sky) 0 6px, transparent 6px 12px);
+  }
+  .step:last-child::before{display:none;}
+  .step .circle{
+    width:44px;height:44px;border-radius:50%;background:var(--sky-deep);color:#fff;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-family:'Baloo 2';font-weight:800;font-size:1.05rem;
+    box-shadow:0 6px 14px rgba(11,111,184,.35);z-index:1;
+  }
+  .step h4{font-size:1rem;margin-bottom:4px;}
+  .step p{color:var(--ink-soft);font-size:.88rem;margin:0;line-height:1.5;}
+
+  .req-card{background:#fff;border-radius:24px;padding:30px;box-shadow:var(--shadow);}
+  .req-card h3{font-size:1.15rem;margin-bottom:16px;}
+  .req-list{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+  .req-list li{display:flex;gap:10px;font-size:.9rem;color:var(--ink-soft);align-items:flex-start;}
+  .req-list li::before{content:'📌';flex-shrink:0;}
+  .req-note{background:var(--sky-pale);border-radius:14px;padding:14px 16px;font-size:.85rem;color:var(--sky-deep);font-weight:600;margin-bottom:20px;}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;}
+
+  /* ===== GALERI ===== */
+  .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:16px;}
+  .gallery-item{
+    border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    color:#fff;font-family:'Baloo 2';font-weight:700;text-align:center;padding:10px;gap:6px;
+    font-size:.92rem;position:relative;overflow:hidden;
+  }
+  .gallery-item span.emoji{font-size:1.8rem;}
+  .g1{grid-column:span 2;grid-row:span 2;background:linear-gradient(145deg,#3FA9F5,#0B6FB8);}
+  .g2{background:linear-gradient(145deg,#FF9A76,#FF7A59);}
+  .g3{background:linear-gradient(145deg,#6FCF97,#4CAF7D);}
+  .g4{background:linear-gradient(145deg,#FFD873,#F5A623);grid-column:span 2;}
+  .g5{background:linear-gradient(145deg,#8FD3FE,#3FA9F5);}
+  .g6{background:linear-gradient(145deg,#FF8FAE,#FF7A59);grid-column:span 2;}
+  .gallery-item.photo{
+    background-size:cover;background-position:center;justify-content:flex-end;align-items:flex-start;
+  }
+  .gallery-item.photo::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(11,49,73,0) 40%,rgba(11,49,73,.75) 100%);
+  }
+  .photo-caption{position:relative;z-index:1;text-align:left;font-size:.85rem;}
+
+  /* ===== KONTAK ===== */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+  .contact-card{background:#fff;border-radius:24px;padding:34px;box-shadow:var(--shadow);}
+  .contact-item{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--sky-pale);}
+  .contact-item:last-child{border-bottom:none;}
+  .contact-item .ic{
+    width:44px;height:44px;border-radius:12px;background:var(--sky-pale);display:flex;align-items:center;justify-content:center;
+    font-size:1.2rem;flex-shrink:0;
+  }
+  .contact-item h4{font-size:.95rem;}
+  .contact-item p{color:var(--ink-soft);font-size:.88rem;margin-top:2px;}
+  .map-wrap{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);min-height:320px;}
+  .map-wrap iframe{width:100%;height:100%;min-height:320px;border:0;}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--sky-deep);color:#fff;padding:60px 0 24px;margin-top:40px;position:relative;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.15);}
+  .footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .footer-brand .name{font-family:'Baloo 2';font-weight:700;font-size:1.1rem;}
+  footer p{color:rgba(255,255,255,.75);font-size:.88rem;line-height:1.6;}
+  footer h4{color:#fff;font-size:.95rem;margin-bottom:14px;}
+  footer ul li{margin-bottom:10px;}
+  footer ul li a{color:rgba(255,255,255,.8);font-size:.9rem;}
+  footer ul li a:hover{color:var(--sun);}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:22px;flex-wrap:wrap;gap:10px;}
+  .foot-bottom p{margin:0;font-size:.8rem;color:rgba(255,255,255,.6);}
+
+  /* ===== FLOATING WA ===== */
+  .float-wa{
+    position:fixed;bottom:26px;right:26px;z-index:200;
+    width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:1.7rem;
+    box-shadow:0 10px 24px rgba(37,211,102,.5);animation:bounce 2.4s ease-in-out infinite;
+  }
+  @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+  @media (max-width:900px){
+    .nav-links,.nav-cta .btn-ghost{display:none;}
+    .burger{display:flex;}
+    .hero .container{grid-template-columns:1fr;}
+    .about-grid,.program-grid,.reg-wrap,.contact-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;gap:26px;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .g1{grid-column:span 2;}
+  }
+  @media (max-width:900px){
+    .nav-links.open{
+      display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;
+      background:#fff;padding:16px 24px;box-shadow:0 12px 20px rgba(11,111,184,.12);
+    }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand">
+      <div class="logo">TK</div>
+      <div class="name">TK Negeri Pembina<small>Baubau · Kel. Wangkanapi</small></div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#beranda">Beranda</a></li>
+      <li><a href="#profil">Profil</a></li>
+      <li><a href="#pengelola">Pengelola</a></li>
+      <li><a href="#program">Program</a></li>
+      <li><a href="#pengumuman">Pengumuman</a></li>
+      <li><a href="#pendaftaran">Pendaftaran</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#pendaftaran" class="btn btn-ghost" style="padding:10px 20px;font-size:.88rem;">Daftar Sekarang</a>
+      <button class="burger" id="burgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="beranda">
+  <div class="sun"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+  <div class="kite"></div>
+  <div class="container">
+    <div class="hero-copy">
+      <span class="eyebrow">🎈 TK Negeri Pembina Baubau</span>
+      <h1>Bermain Ceria, <span>Tumbuh Bersama</span> di Bawah Langit Wolio</h1>
+      <p>Sekolah negeri ramah anak di Kelurahan Wangkanapi, Kecamatan Wolio, Kota Baubau — tempat si kecil belajar mengenal dunia lewat bermain, bernyanyi, dan berkarya bersama guru-guru yang hangat.</p>
+      <div class="hero-actions">
+        <a href="#pendaftaran" class="btn btn-primary">📝 Pendaftaran Murid Baru</a>
+        <a href="https://wa.me/6282231777412" target="_blank" rel="noopener" class="btn btn-ghost">💬 Hubungi Kami</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>128+</strong><span>Peserta Didik</span></div>
+        <div><strong>12</strong><span>Guru &amp; Staf</span></div>
+        <div><strong>A</strong><span>Akreditasi</span></div>
+        <div><strong>1987</strong><span>Tahun Berdiri</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-card">
+        <div class="icon-row">
+          <div class="badge-circle" style="background:var(--sky-pale);">🖍️</div>
+          <div class="badge-circle" style="background:#FFF1EC;">🎨</div>
+          <div class="badge-circle" style="background:#EAFBF1;">🎵</div>
+        </div>
+        <h3>Tahun Ajaran 2026/2027</h3>
+        <p>Kurikulum Merdeka Belajar dengan pendekatan bermain sambil belajar, pembiasaan akhlak mulia, dan pengembangan motorik anak usia dini secara menyeluruh.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wave">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path fill="#F6FBFF" d="M0,32 C240,80 480,0 720,24 C960,48 1200,80 1440,32 L1440,80 L0,80 Z"></path></svg>
+  </div>
+</section>
+
+<!-- ===== PROFIL SEKOLAH ===== -->
+<section class="section" id="profil">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">☁️ Tentang Kami</span>
+      <h2>Profil TK Negeri Pembina Baubau</h2>
+      <p>Mengenal lebih dekat sejarah, visi, dan misi sekolah kami dalam mendampingi tumbuh kembang anak usia dini.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-visual">
+        <h3>Sejarah Singkat</h3>
+        <p>Berdiri sejak tahun 1987, TK Negeri Pembina Baubau merupakan salah satu taman kanak-kanak negeri percontohan di Kota Baubau. Berlokasi strategis di Kelurahan Wangkanapi, Kecamatan Wolio, sekolah ini telah menjadi rumah kedua bagi ribuan anak usia dini dari berbagai kelurahan sekitar untuk mengenal huruf, angka, warna, dan nilai-nilai kebaikan pertama kalinya.</p>
+        <div class="about-address">
+          📍 Jl. Budi Utomo, Kelurahan Wangkanapi, Kecamatan Wolio, Kota Baubau, Sulawesi Tenggara 93717
+        </div>
+      </div>
+      <div class="vm-list">
+        <div class="vm-item">
+          <div class="num">V</div>
+          <div>
+            <h4>Visi Sekolah</h4>
+            <p>Mewujudkan generasi anak usia dini yang beriman dan bertakwa, cerdas, kreatif, mandiri, serta berbudaya menuju Baubau yang gemilang.</p>
+          </div>
+        </div>
+        <div class="vm-item">
+          <div class="num">1</div>
+          <div>
+            <h4>Misi — Menanamkan Nilai Agama</h4>
+            <p>Membiasakan sikap sopan santun, cinta kasih, dan nilai-nilai keagamaan sejak usia dini.</p>
+          </div>
+        </div>
+        <div class="vm-item">
+          <div class="num">2</div>
+          <div>
+            <h4>Misi — Bermain Sambil Belajar</h4>
+            <p>Mengembangkan potensi kognitif, bahasa, sosial-emosional, dan motorik anak melalui kegiatan bermain yang menyenangkan.</p>
+          </div>
+        </div>
+        <div class="vm-item">
+          <div class="num">3</div>
+          <div>
+            <h4>Misi — Lingkungan Ramah Anak</h4>
+            <p>Menciptakan lingkungan belajar yang aman, bersih, ceria, dan mendukung tumbuh kembang optimal setiap anak.</p>
+          </div>
+        </div>
+        <div class="vm-item">
+          <div class="num">4</div>
+          <div>
+            <h4>Misi — Kemitraan Orang Tua</h4>
+            <p>Menjalin kerja sama aktif dengan orang tua dan masyarakat demi keberhasilan pendidikan anak usia dini.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PENGELOLA ===== -->
+<section class="section" id="pengelola" style="background:#fff;">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">🧑‍🏫 Tim Kami</span>
+      <h2>Profil Pengelola Sekolah</h2>
+      <p>Dikelola oleh tenaga pendidik dan kependidikan berpengalaman yang berdedikasi penuh untuk pendidikan anak usia dini.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="avatar" style="background:var(--sky-deep);">WN</div>
+        <h4>Hj. Wa Ode Sitti Nurjannah, S.Pd., AUD.</h4>
+        <span>Kepala Sekolah</span>
+        <p>Memimpin sekolah sejak 2019, aktif mengembangkan program pembelajaran berbasis bermain kreatif.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar" style="background:var(--coral);">LA</div>
+        <h4>La Ode Muh. Arfah, S.Pd.</h4>
+        <span>Wakil Kepala Sekolah</span>
+        <p>Mengoordinasikan kurikulum dan kegiatan kesiswaan sehari-hari.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar" style="background:var(--leaf);">WM</div>
+        <h4>Wa Ode Marlina, S.Pd.</h4>
+        <span>Bendahara Sekolah</span>
+        <p>Mengelola administrasi keuangan sekolah secara transparan.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar" style="background:var(--sun-deep);">AM</div>
+        <h4>Amiruddin</h4>
+        <span>Tenaga Tata Usaha</span>
+        <p>Menangani administrasi surat-menyurat dan data peserta didik.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar" style="background:#7B9FE0;">FR</div>
+        <h4>Fitriani, S.Pd. &amp; Rahmawati, S.Pd.</h4>
+        <span>Guru Kelompok A</span>
+        <p>Mendampingi ananda usia 4–5 tahun mengenal dasar-dasar belajar dengan penuh kasih.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar" style="background:#E08FA6;">SN</div>
+        <h4>Sartika, S.Pd. &amp; Nurul Aini, S.Pd.</h4>
+        <span>Guru Kelompok B</span>
+        <p>Membimbing ananda usia 5–6 tahun mempersiapkan diri menuju jenjang SD.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar" style="background:#5FB8A5;">LR</div>
+        <h4>La Ode Rasid</h4>
+        <span>Penjaga &amp; Kebersihan Sekolah</span>
+        <p>Menjaga keamanan dan kebersihan lingkungan sekolah setiap hari.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROGRAM ===== -->
+<section class="section" id="program">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">🎒 Kegiatan Belajar</span>
+      <h2>Program &amp; Kelompok Belajar</h2>
+      <p>Kegiatan belajar dirancang menyenangkan dan sesuai tahap perkembangan usia dini, mengacu pada Kurikulum Merdeka.</p>
+    </div>
+    <div class="program-grid">
+      <div class="program-card">
+        <span class="tag" style="background:var(--sky-pale);color:var(--sky-deep);">Kelompok A · Usia 4–5 Tahun</span>
+        <h3>Mengenal Dunia Sekitar</h3>
+        <p style="color:var(--ink-soft);font-size:.92rem;margin-top:8px;">Fokus pada pengenalan diri, lingkungan, warna, bentuk, dan kemampuan motorik dasar.</p>
+        <ul>
+          <li>Mengenal huruf dan angka melalui permainan</li>
+          <li>Melatih motorik halus: menggunting, meronce, mewarnai</li>
+          <li>Bernyanyi, bercerita, dan gerak lagu</li>
+          <li>Pembiasaan doa harian &amp; adab sehari-hari</li>
+        </ul>
+      </div>
+      <div class="program-card">
+        <span class="tag" style="background:#FFF1EC;color:var(--coral);">Kelompok B · Usia 5–6 Tahun</span>
+        <h3>Siap Menuju Sekolah Dasar</h3>
+        <p style="color:var(--ink-soft);font-size:.92rem;margin-top:8px;">Penguatan calistung dasar, kemandirian, dan kesiapan sosial-emosional sebelum masuk SD.</p>
+        <ul>
+          <li>Calistung dasar (membaca, menulis, berhitung permulaan)</li>
+          <li>Proyek sains &amp; eksperimen sederhana</li>
+          <li>Kerja sama tim melalui permainan kelompok</li>
+          <li>Latihan tampil percaya diri di depan kelas</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ekskul-row">
+      <div class="ekskul-pill">💃 Tari Tradisional</div>
+      <div class="ekskul-pill">🕌 Pendidikan Agama</div>
+      <div class="ekskul-pill">🎨 Melukis &amp; Mewarnai</div>
+      <div class="ekskul-pill">🤸 Senam Ceria</div>
+      <div class="ekskul-pill">📖 Mendongeng</div>
+      <div class="ekskul-pill">🚌 Kunjungan Edukatif</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PENGUMUMAN ===== -->
+<section class="section" id="pengumuman">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">📌 Papan Pengumuman</span>
+      <h2>Info &amp; Pengumuman Terbaru</h2>
+      <p>Ikuti tahapan Sistem Penerimaan Murid Baru (SPMB) TK Negeri Pembina Baubau Tahun Ajaran 2026/2027.</p>
+    </div>
+    <div class="board">
+      <div class="board-grid">
+        <div class="note">
+          <span class="date-chip">🗓️ 2–20 Juni 2026</span>
+          <h4>Pembukaan Pendaftaran Murid Baru TA 2026/2027</h4>
+          <p>Pendaftaran dibuka untuk Kelompok A dan Kelompok B melalui jalur domisili/zonasi dan jalur afirmasi. Orang tua dapat mendaftar langsung ke sekolah atau melalui laman SPMB Kota Baubau.</p>
+          <span class="status" style="background:#EAFBF1;color:var(--leaf);">Segera Dibuka</span>
+        </div>
+        <div class="note">
+          <span class="date-chip">🗓️ 23–27 Juni 2026</span>
+          <h4>Verifikasi Berkas &amp; Seleksi Calon Murid</h4>
+          <p>Tim sekolah melakukan verifikasi dokumen dan seleksi administrasi berdasarkan pemeringkatan usia dan domisili sesuai petunjuk teknis SPMB.</p>
+          <span class="status" style="background:var(--sky-pale);color:var(--sky-deep);">Akan Datang</span>
+        </div>
+        <div class="note">
+          <span class="date-chip">🗓️ 30 Juni 2026</span>
+          <h4>Pengumuman Hasil Seleksi &amp; Daftar Siswa Diterima</h4>
+          <p>Daftar nama calon murid yang dinyatakan lolos akan diumumkan di papan pengumuman sekolah dan grup informasi resmi orang tua murid.</p>
+          <span class="status" style="background:#FFF1EC;color:var(--coral);">Ditunggu</span>
+        </div>
+        <div class="note">
+          <span class="date-chip">🗓️ 1–3 Juli 2026</span>
+          <h4>Daftar Ulang Peserta Didik Baru</h4>
+          <p>Orang tua/wali dari calon murid yang diterima wajib melakukan daftar ulang dengan membawa dokumen asli ke sekolah.</p>
+          <span class="status" style="background:var(--sky-pale);color:var(--sky-deep);">Akan Datang</span>
+        </div>
+        <div class="note">
+          <span class="date-chip">🗓️ 13–17 Juli 2026</span>
+          <h4>Masa Pengenalan Lingkungan Sekolah (MPLS)</h4>
+          <p>Kegiatan pengenalan lingkungan sekolah yang aman, nyaman, dan menyenangkan bagi seluruh murid baru.</p>
+          <span class="status" style="background:var(--sky-pale);color:var(--sky-deep);">Akan Datang</span>
+        </div>
+        <div class="note">
+          <span class="date-chip">🗓️ Senin, 13 Juli 2026</span>
+          <h4>Hari Pertama Masuk Sekolah Tahun Ajaran 2026/2027</h4>
+          <p>Kegiatan belajar mengajar resmi dimulai serentak mengikuti Kalender Pendidikan Tahun Ajaran 2026/2027.</p>
+          <span class="status" style="background:#FFF1EC;color:var(--coral);">Simpan Tanggal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PENDAFTARAN ===== -->
+<section class="section" id="pendaftaran" style="background:#fff;">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">📝 SPMB 2026/2027</span>
+      <h2>Pendaftaran Murid Baru</h2>
+      <p>Yuk, daftarkan si kecil menjadi bagian keluarga besar TK Negeri Pembina Baubau. Prosesnya mudah dan tanpa biaya!</p>
+    </div>
+    <div class="reg-wrap">
+      <div class="steps">
+        <div class="step">
+          <div class="circle">1</div>
+          <div><h4>Siapkan Dokumen</h4><p>Lengkapi Kartu Keluarga, Akta Kelahiran, KIA, buku KIA/imunisasi, dan pas foto anak.</p></div>
+        </div>
+        <div class="step">
+          <div class="circle">2</div>
+          <div><h4>Isi Formulir Pendaftaran</h4><p>Datang langsung ke sekolah atau isi formulir daring melalui laman SPMB Kota Baubau.</p></div>
+        </div>
+        <div class="step">
+          <div class="circle">3</div>
+          <div><h4>Verifikasi Berkas</h4><p>Panitia sekolah memeriksa kelengkapan dan keabsahan dokumen pendaftaran.</p></div>
+        </div>
+        <div class="step">
+          <div class="circle">4</div>
+          <div><h4>Pengumuman Kelulusan</h4><p>Cek hasil seleksi melalui papan pengumuman sekolah atau grup informasi resmi.</p></div>
+        </div>
+        <div class="step">
+          <div class="circle">5</div>
+          <div><h4>Daftar Ulang &amp; MPLS</h4><p>Lakukan daftar ulang, lalu ikuti Masa Pengenalan Lingkungan Sekolah bersama teman baru.</p></div>
+        </div>
+      </div>
+
+      <div class="req-card">
+        <h3>📋 Syarat &amp; Ketentuan</h3>
+        <ul class="req-list">
+          <li>Kelompok A: usia 4–5 tahun per 1 Juli 2026</li>
+          <li>Kelompok B: usia 5–6 tahun per 1 Juli 2026</li>
+          <li>Fotokopi Kartu Keluarga (KK) dan Akta Kelahiran</li>
+          <li>Fotokopi Kartu Identitas Anak (KIA) bila sudah ada</li>
+          <li>Fotokopi buku KIA / catatan imunisasi lengkap</li>
+          <li>Pas foto berwarna anak ukuran 3x4 sebanyak 2 lembar</li>
+          <li>Mengisi formulir pendaftaran yang disediakan sekolah</li>
+        </ul>
+        <div class="req-note">✨ Sekolah Negeri — GRATIS biaya pendaftaran &amp; SPP bulanan.</div>
+        <div class="cta-row">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSewu9aTAC5W5N-lqKAZkjLE7dHzK2_w8edhmCw-We0KrVUJTw/viewform?usp=publish-editor" target="_blank" rel="noopener" class="btn btn-sun">📝 Daftar Online (PPDB)</a>
+          <a href="https://wa.me/6282231777412?text=Assalamualaikum%2C%20saya%20ingin%20bertanya%20tentang%20pendaftaran%20murid%20baru%20TK%20Negeri%20Pembina%20Baubau" target="_blank" rel="noopener" class="btn btn-primary">💬 Tanya via WhatsApp</a>
+          <a href="tel:082231777412" class="btn btn-ghost">📞 Telepon Sekolah</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALERI ===== -->
+<section class="section" id="galeri">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">📷 Galeri</span>
+      <h2>Momen Ceria di Sekolah</h2>
+      <p>Sekilas suasana belajar dan bermain di TK Negeri Pembina Baubau.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item g1 photo" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AG9NLjAbYuCO7gg4xyaRRw1_8i58k_cklSqdAd1lPrQcfIgeDFfwq-AJe3kiTMMAMlkc7vjN_Cl0wVnUp6DRy-5tL3vCvdoETyzc0MxyWuwv5eyDYJ6FsXMlLzsOq_Z6Jcnv02I-JujLaFlqXl6Twio=s800');">
+        <span class="photo-caption">Gedung TK Negeri Pembina Baubau</span>
+      </div>
+      <div class="gallery-item g2 photo" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AG9NLjAf83tOrIbmKQtV90pngRrY5yAk2v77esTbRKPrH_9vyPwxkQAnUNPgJ06_H5No32ZZSOYZ6E1HF5iDSsnWkGIimRcx77i4vFXRfG0-jSxacwc9NDwmZA8bxBhd6yp_Gfmzej9j4ywaS6n1bQ=s800');">
+        <span class="photo-caption">Suasana Sekolah</span>
+      </div>
+      <div class="gallery-item g3"><span class="emoji">🌳</span>Bermain di Taman</div>
+      <div class="gallery-item g4"><span class="emoji">🇮🇩</span>Lomba Peringatan HUT RI</div>
+      <div class="gallery-item g5"><span class="emoji">🎶</span>Bernyanyi &amp; Gerak Lagu</div>
+      <div class="gallery-item g6"><span class="emoji">🎓</span>Pelepasan Kelompok B</div>
+    </div>
+    <p style="text-align:right;color:var(--ink-soft);font-size:.78rem;margin-top:10px;">Foto lokasi: Google Maps (kontributor pengguna)</p>
+  </div>
+</section>
+
+<!-- ===== KONTAK ===== -->
+<section class="section" id="kontak" style="background:#fff;">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">📍 Hubungi Kami</span>
+      <h2>Kontak &amp; Lokasi Sekolah</h2>
+      <p>Kunjungi atau hubungi kami untuk informasi lebih lanjut seputar sekolah dan pendaftaran.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-item">
+          <div class="ic">📍</div>
+          <div><h4>Alamat</h4><p>Jl. Budi Utomo, Kelurahan Wangkanapi, Kecamatan Wolio, Kota Baubau, Sulawesi Tenggara 93717<br><a href="https://www.google.com/maps/place/?q=place_id:ChIJKV46rG13pC0RyDV0oeC9w_U" target="_blank" rel="noopener" style="color:var(--sky-deep);font-weight:700;">Buka di Google Maps ↗</a></p></div>
+        </div>
+        <div class="contact-item">
+          <div class="ic">📞</div>
+          <div><h4>Telepon / WhatsApp</h4><p><a href="https://wa.me/6282231777412" target="_blank" rel="noopener">0822-3177-7412</a></p></div>
+        </div>
+        <div class="contact-item">
+          <div class="ic">✉️</div>
+          <div><h4>Email</h4><p>tknegeripembinabaubau@gmail.com</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="ic">🕒</div>
+          <div><h4>Jam Operasional</h4><p>Senin–Jumat, 07.30–12.30 WITA</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="ic">🏫</div>
+          <div><h4>Status</h4><p>Sekolah Negeri · Akreditasi A</p></div>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <iframe src="https://www.google.com/maps?q=TK+Negeri+Pembina+Baubau,+Jl.+Budi+Utomo,+Wangkanapi,+Wolio,+Kota+Bau-Bau&ll=-5.4643494,122.6102466&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Lokasi TK Negeri Pembina Baubau"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <div class="logo" style="background:#fff;color:var(--sky-deep);">TK</div>
+          <div class="name">TK Negeri Pembina Baubau</div>
+        </div>
+        <p>Sekolah negeri ramah anak di Kelurahan Wangkanapi, Kecamatan Wolio, Kota Baubau — tempat tumbuh dan belajar dengan ceria di bawah langit Wolio.</p>
+      </div>
+      <div>
+        <h4>Tautan Cepat</h4>
+        <ul>
+          <li><a href="#profil">Profil Sekolah</a></li>
+          <li><a href="#pengelola">Pengelola</a></li>
+          <li><a href="#pengumuman">Pengumuman</a></li>
+          <li><a href="#pendaftaran">Pendaftaran</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="tel:082231777412">0822-3177-7412</a></li>
+          <li><a href="https://wa.me/6282231777412">WhatsApp Sekolah</a></li>
+          <li><a href="#kontak">Lihat Lokasi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 TK Negeri Pembina Baubau. Seluruh hak cipta dilindungi.</p>
+      <p>Dibuat dengan ❤️ untuk generasi ceria Baubau</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/6282231777412" target="_blank" rel="noopener" class="float-wa" aria-label="Chat WhatsApp">💬</a>
+
+<script>
+  const burger = document.getElementById('burgerBtn');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+</script>
+</body>
+</html>
